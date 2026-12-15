@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lighthouse Optimizer — Agent Skill &amp; CLI for 100/100 Mobile &amp; Desktop Scores</title>
+  <meta
+    name="description"
+    content="Open-source AI agent skill and zero-dependency Node.js CLI to audit, fix, and verify Google Lighthouse &amp; PageSpeed scores toward 100/100 on mobile and desktop."
+  />
+  <meta name="keywords" content="lighthouse, pagespeed, core web vitals, lcp, cls, inp, web performance, accessibility, seo, agent skill, codex, claude code, cursor, nodejs" />
+  <meta name="author" content="Mohamed Alaa El-Din" />
+  <link rel="canonical" href="https://m-alaa-shanwani.github.io/lighthouse-optimizer/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lighthouse Optimizer" />
+  <meta property="og:url" content="https://m-alaa-shanwani.github.io/lighthouse-optimizer/" />
+  <meta property="og:title" content="Lighthouse Optimizer — Agent Skill &amp; CLI for 100/100 Scores" />
+  <meta
+    property="og:description"
+    content="Evidence-driven agent skill and offline Node.js CLI helper for improving Performance, Accessibility, Best Practices, and SEO across mobile and desktop."
+  />
+  <meta property="og:image" content="https://m-alaa-shanwani.github.io/lighthouse-optimizer/og-image.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lighthouse Optimizer — Agent Skill &amp; CLI for 100/100 Scores" />
+  <meta
+    name="twitter:description"
+    content="Open-source AI agent skill and zero-dependency CLI to reach 100/100 Lighthouse scores without faking metrics or leaking private URLs."
+  />
+  <meta name="twitter:image" content="https://m-alaa-shanwani.github.io/lighthouse-optimizer/og-image.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Lighthouse Optimizer",
+      "description": "Open-source agent skill and zero-dependency Node.js CLI for improving mobile and desktop Google Lighthouse & PageSpeed Insights scores toward 100/100.",
+      "url": "https://m-alaa-shanwani.github.io/lighthouse-optimizer/",
+      "downloadUrl": "https://github.com/M-Alaa-Shanwani/lighthouse-optimizer/releases/latest",
+      "softwareVersion": "1.0.0",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Alaa El-Din",
+        "url": "https://github.com/M-Alaa-Shanwani"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1320;
+      --surface: #111c2d;
+      --card: #ffffff;
+      --page: #f5f8fb;
+      --text: #0f1c2e;
+      --muted: #4b5f75;
+      --green: #0cce6b;
+      --green-dark: #079b4f;
+      --border: #dce5ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--page);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container { width: min(1060px, 92vw); margin: 0 auto; }
+    header.hero {
+      background: linear-gradient(155deg, #080f1a 0%, #112233 100%);
+      color: #ffffff;
+      padding: 28px 0 64px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+    }
+    .brand-ring {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--green);
+      box-shadow: 0 0 10px rgba(12, 206, 107, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a { text-decoration: none; color: #c7d7e6; }
+    .nav-links a:hover { color: #ffffff; }
+    .hero-grid {
+      display: grid;
+      gap: 24px;
+      text-align: center;
+      justify-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(12, 206, 107, 0.14);
+      border: 1px solid rgba(12, 206, 107, 0.35);
+      color: #7df3b0;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.15;
+      max-width: 820px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      max-width: 720px;
+      font-size: 1.1rem;
+      color: #c8d6e5;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--green); color: #071910; }
+    .btn-primary:hover { background: #26df7f; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .install-bar {
+      background: #09111d;
+      border: 1px solid #24354f;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.92rem;
+      color: #7df3b0;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .demo-frame {
+      margin-top: 12px;
+      width: min(920px, 100%);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      background: #0b1320;
+    }
+    .demo-frame img { display: block; width: 100%; height: auto; }
+    main section { padding: 54px 0; }
+    h2 { margin: 0 0 12px; font-size: 1.8rem; letter-spacing: -0.015em; }
+    .section-lead { margin: 0 0 28px; color: var(--muted); max-width: 680px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .cli-box {
+      background: #0b1320;
+      color: #dbe8f5;
+      padding: 22px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .faq-item h3 { margin: 0 0 6px; font-size: 1.04rem; }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav aria-label="Primary navigation">
+        <a class="brand" href="https://m-alaa-shanwani.github.io/lighthouse-optimizer/">
+          <span class="brand-ring" aria-hidden="true"></span>
+          <span>Lighthouse Optimizer</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#cli">CLI Helper</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/M-Alaa-Shanwani/lighthouse-optimizer/discussions">Discussions</a>
+          <a href="https://github.com/M-Alaa-Shanwani/lighthouse-optimizer">GitHub</a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <span class="badge">Open-Source v1.0.0 · Agent Skill + Zero-Dependency Node CLI</span>
+        <h1>Push real websites toward 100/100 on Mobile &amp; Desktop.</h1>
+        <p class="lead">
+          An evidence-driven AI agent skill and offline Node.js helper that measures Core Web Vitals,
+          fixes root causes in your source stack, verifies regressions, and prevents cherry-picked scores.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/M-Alaa-Shanwani/lighthouse-optimizer/releases/latest">
+            Download v1.0.0 Bundle
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/M-Alaa-Shanwani/lighthouse-optimizer">
+            View on GitHub
+          </a>
+        </div>
+        <div class="install-bar">npx skills add M-Alaa-Shanwani/lighthouse-optimizer --skill lighthouse-optimizer --global</div>
+        <div class="demo-frame">
+          <img
+            src="https://raw.githubusercontent.com/M-Alaa-Shanwani/lighthouse-optimizer/main/assets/demo.gif"
+            alt="Lighthouse Optimizer measuring mobile and desktop baselines, applying root-cause fixes, and verifying 100/100 scores"
+            width="960"
+            height="540"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="features">
+      <h2>Built for honest, repeatable Lighthouse gains</h2>
+      <p class="section-lead">
+        Works across static sites, SSR apps, CMS themes, SPAs, and edge/CDN setups without brittle hacks.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <h3>Every Category, Mobile &amp; Desktop</h3>
+          <p>
+            Audits Performance, Accessibility, Best Practices, SEO, and any custom categories across
+            both mobile and desktop profiles using medians and min/max spread.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Zero-Dependency <code>audit.mjs</code></h3>
+          <p>
+            Analyze Lighthouse and PageSpeed Insights JSON offline, enforce matched route/device/settings
+            signatures across before/after runs, and compare metric deltas cleanly.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Privacy-First Reporting</h3>
+          <p>
+            Hashes route URLs and settings into SHA-256 fingerprints, rejects credentialed URLs, and never
+            echoes private query strings, cookies, or custom headers into output.
+          </p>
+        </article>
+        <article class="card">
+          <h3>No Fake 100s</h3>
+          <p>
+            Forbids user-agent cloaking, hidden failing elements, or postponed loading hacks. Visual,
+            keyboard, and post-hydration checks verify real-user behavior.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cli">
+      <h2>Offline &amp; Live CLI Helper</h2>
+      <p class="section-lead">Requires only Node.js 22+ for JSON analysis, or Chrome + Lighthouse CLI for live runs.</p>
+      <pre class="cli-box"><code># Run 3 sequential mobile + desktop runs against a local or staging URL
+node skills/lighthouse-optimizer/scripts/audit.mjs run "http://127.0.0.1:8080/" --cli "./audit-tools/node_modules/lighthouse/cli/index.js" --out "./before"
+
+# Summarize an existing report folder or compare before/after batches
+node skills/lighthouse-optimizer/scripts/audit.mjs report "./before"
+node skills/lighthouse-optimizer/scripts/audit.mjs compare "./before" "./after"</code></pre>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How is this different from just running the Lighthouse CLI or asking an AI "fix my score"?</h3>
+        <p>
+          Raw Lighthouse runs fluctuate and ad-hoc prompts often break layouts, cherry-pick single lucky runs,
+          or hide errors. Lighthouse Optimizer enforces multi-run medians, strict before/after signature parity,
+          source-level remediation, and visual/keyboard regression verification.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it work with Codex, Claude Code, and Cursor?</h3>
+        <p>
+          Yes. Install directly via <code>npx skills add M-Alaa-Shanwani/lighthouse-optimizer --skill lighthouse-optimizer --global</code>
+          or copy <code>skills/lighthouse-optimizer/</code> into your agent's skills folder.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Are any API keys or external services required?</h3>
+        <p>
+          No. Offline JSON reporting and unit tests require zero external packages or network calls.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>MIT License · Built by Mohamed Alaa El-Din</span>
+      <div class="footer-links">
+        <a href="https://github.com/M-Alaa-Shanwani/lighthouse-optimizer/releases/latest">Releases</a>
+        <a href="https://github.com/M-Alaa-Shanwani/lighthouse-optimizer/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/M-Alaa-Shanwani/lighthouse-optimizer/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/M-Alaa-Shanwani/lighthouse-optimizer/blob/main/SECURITY.md">Security</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

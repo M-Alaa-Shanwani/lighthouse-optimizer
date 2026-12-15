@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lighthouse Optimizer"
+  short_description: "Audit and improve mobile and desktop Lighthouse scores"
+  default_prompt: "Use $lighthouse-optimizer to measure this site, improve all scored categories toward 100 on mobile and desktop, and verify the results."

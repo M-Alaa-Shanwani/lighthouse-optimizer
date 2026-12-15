@@ -1,0 +1,15 @@
+node_modules/
+.audit-plan
+*.report.json
+*.report.html
+.lighthouseci/
+audit-tools/
+.claude/
+coverage/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
