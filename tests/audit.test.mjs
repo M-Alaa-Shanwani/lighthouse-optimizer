@@ -120,3 +120,45 @@ test('distinguishes missing and failed indexing checks and preserves report date
   assert.deepEqual(result.crawlChecks, ['fail', 'unknown']);
   assert.deepEqual(result.fetchTimes, ['2026-03-01T10:00:00.000Z', null]);
 });
+
+test('rejects mismatched quiet-window settings', t => {
+  const initial = batch(t, [report()]);
+  for (const key of ['cpuQuietThresholdMs', 'networkQuietThresholdMs', 'pauseAfterFcpMs', 'pauseAfterLoadMs']) {
+    const other = report();
+    other.configSettings[key] = 5000;
+    assert.equal(invoke('compare', initial, batch(t, [other])).status, 1, key);
+  }
+});
+
+function twoAudits() {
+  const input = report();
+  input.categories.performance.auditRefs.push({ id: 'image-alt', weight: 5 });
+  input.audits['image-alt'] = { score: 1, scoreDisplayMode: 'binary' };
+  return input;
+}
+
+test('rejects dropped or reweighted category audits, across and within sides', t => {
+  const initial = batch(t, [twoAudits()]);
+  const dropped = twoAudits();
+  dropped.categories.performance.auditRefs.pop();
+  const reweighted = twoAudits();
+  reweighted.categories.performance.auditRefs[1].weight = 1;
+  for (const other of [dropped, reweighted]) {
+    assert.equal(invoke('compare', initial, batch(t, [other])).status, 1);
+    assert.equal(invoke('report', batch(t, [twoAudits(), other])).status, 1);
+  }
+});
+
+test('compares cleanly when an audit is notApplicable at runtime', t => {
+  const skipped = twoAudits();
+  skipped.categories.performance.auditRefs[1].weight = 0;
+  skipped.audits['image-alt'] = { score: null, scoreDisplayMode: 'notApplicable' };
+  const applicable = batch(t, [twoAudits()]);
+  const notApplicable = batch(t, [skipped]);
+  ok('compare', applicable, notApplicable);
+  ok('compare', notApplicable, applicable);
+  ok('report', batch(t, [skipped, twoAudits()]));
+  const reweighted = twoAudits();
+  reweighted.categories.performance.auditRefs[1].weight = 1;
+  assert.equal(invoke('report', batch(t, [skipped, twoAudits(), reweighted])).status, 1);
+});
