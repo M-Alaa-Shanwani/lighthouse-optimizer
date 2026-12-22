@@ -162,3 +162,12 @@ test('compares cleanly when an audit is notApplicable at runtime', t => {
   reweighted.categories.performance.auditRefs[1].weight = 1;
   assert.equal(invoke('report', batch(t, [skipped, twoAudits(), reweighted])).status, 1);
 });
+
+test('accepts navigation reports and rejects snapshot or timespan ones', t => {
+  ok('report', batch(t, [{ ...report(), gatherMode: 'navigation' }]));
+  for (const gatherMode of ['snapshot', 'timespan']) {
+    const other = batch(t, [{ ...report(), gatherMode }]);
+    assert.equal(invoke('report', other).status, 1, gatherMode);
+    assert.equal(invoke('compare', batch(t, [report()]), other).status, 1, gatherMode);
+  }
+});
